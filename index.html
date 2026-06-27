@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>F1 Race Sync</title>
+    <link rel="preconnect" href="https://api.jolpi.ca" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="F1 数据同步控制台">
+        <div>
+          <p class="eyebrow">Live Formula 1 Data</p>
+          <h1>F1 Race Sync</h1>
+        </div>
+        <div class="sync-panel">
+          <div class="sync-copy">
+            <span id="syncState" class="status-dot">准备同步</span>
+            <time id="lastSync">尚未同步</time>
+          </div>
+          <button id="syncButton" type="button" aria-label="同步最新 F1 数据">
+            <span aria-hidden="true">↻</span>
+            同步
+          </button>
+        </div>
+      </section>
+
+      <section class="race-strip" aria-label="核心比赛信息">
+        <article class="feature-card race-visual">
+          <div class="flag-grid" aria-hidden="true"></div>
+          <div class="card-content">
+            <p class="label">下一站</p>
+            <h2 id="nextRaceName">加载中</h2>
+            <p id="nextRaceMeta">正在同步赛历</p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <p class="label">上一站冠军</p>
+          <h2 id="lastWinner">加载中</h2>
+          <p id="lastRaceMeta">正在同步比赛结果</p>
+        </article>
+
+        <article class="feature-card">
+          <p class="label">赛季进度</p>
+          <h2 id="seasonProgress">-- / --</h2>
+          <p id="seasonMeta">等待赛历数据</p>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel standings-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="label">Drivers</p>
+              <h2>车手积分榜</h2>
+            </div>
+          </div>
+          <div id="driverStandings" class="standing-list" aria-live="polite"></div>
+        </article>
+
+        <article class="panel standings-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="label">Constructors</p>
+              <h2>车队积分榜</h2>
+            </div>
+          </div>
+          <div id="constructorStandings" class="standing-list" aria-live="polite"></div>
+        </article>
+
+        <article class="panel schedule-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="label">Calendar</p>
+              <h2>本赛季赛历</h2>
+            </div>
+            <select id="raceSelect" aria-label="选择查看比赛结果"></select>
+          </div>
+          <div id="scheduleList" class="schedule-list" aria-live="polite"></div>
+        </article>
+
+        <article class="panel results-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="label">Race Result</p>
+              <h2 id="selectedRaceTitle">单站结果</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>名次</th>
+                  <th>车手</th>
+                  <th>车队</th>
+                  <th>积分</th>
+                </tr>
+              </thead>
+              <tbody id="raceResults"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
